@@ -1,16 +1,27 @@
 {
   "sop_id": "box_transport_v1",
-  "description": "One box per cycle, per embodied-annotate/docs/431132-phase-boundary-spec.md. Step time limits are unset until a takt baseline is agreed.",
+  "description": "One box per cycle, per embodied-annotate/docs/431132-phase-boundary-spec.md. Step time limits are unset until a takt baseline is agreed. Step descriptions are also the VLM segmentation prompt (tools/vlm_segment.py).",
+  "task": "A humanoid robot, seen from its head camera, walks to a box, picks it up, carries it to a conveyor belt and puts it down.",
   "steps": [
-    {"id": "reach", "required": true},
-    {"id": "pre_grasp", "required": true},
-    {"id": "contact", "required": true},
-    {"id": "lift", "required": true},
-    {"id": "transport", "required": true},
-    {"id": "place", "required": true},
-    {"id": "release", "required": true}
+    {"id": "reach", "required": true,
+     "description": "Robot body walks toward the target box; hands make no active pre-grasp motion yet. Ends when the body is in place and the hands start to open/extend/align to the box."},
+    {"id": "pre_grasp", "required": true,
+     "description": "Body in place; hands actively open, extend or rotate to align with the box; no contact with the box yet. Ends at the first touch of the box."},
+    {"id": "contact", "required": true,
+     "description": "Hands/grippers touch the box and secure it while the box still rests on the floor or table. Ends when the box bottom leaves the support surface."},
+    {"id": "lift", "required": true,
+     "description": "Box is raised off the support surface. Ends when the robot starts moving toward the conveyor with the box."},
+    {"id": "transport", "required": true,
+     "description": "Robot carries the box toward the conveyor belt (walking, turning, detouring). Ends when it arrives next to the belt and starts lowering/aligning the box."},
+    {"id": "place", "required": true,
+     "description": "Above or beside the belt, the box is lowered and aligned until it rests on the belt, hands still holding it. Ends at the last frame before the hands start to open."},
+    {"id": "release", "required": true,
+     "description": "Fingers/grippers open and separate from the box. Ends when the hands are fully off the box."}
   ],
   "ignore_labels": ["idle"],
+  "ignore_descriptions": {
+    "idle": "No box-directed action: standing still, waiting before the first box or after the last, or between boxes."
+  },
   "min_segment_s": 0.2,
   "cycle_max_s": null,
   "edge_tolerance_s": 1.0

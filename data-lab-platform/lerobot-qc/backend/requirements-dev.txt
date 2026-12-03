@@ -2,3 +2,6 @@
 -r requirements.txt
 pytest==8.3.3
 httpx==0.27.2
+# step_segmenter.py (offline VLM tool) decodes frames with these; not in the runtime image.
+av==15.1.0
+pillow==11.3.0
